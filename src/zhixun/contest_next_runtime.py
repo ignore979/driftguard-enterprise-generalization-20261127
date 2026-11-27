@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from zhixun.a_gas_runtime import enable_gas_head, gas_promotion
+from zhixun.a_gas_runtime import enable_gas_head, gas_promotion, fit_gas_head
 from zhixun.a_next_round import train_candidate as train_a
 from zhixun.b_round_model import continue_b, measure_b, promote_b
 from zhixun.c_boost_runtime import HEAD_KEY as C_HEAD_KEY, boost_checks, enable_bounded_boost, fit_bounded_boost
@@ -62,12 +62,17 @@ def measurements(task, model, panel):
     return measure_c(values, panel.y), detail
 
 
-def candidate_for(task, parent, training, index, deadline):
+def candidate_for(task, parent, training, index, deadline, *, readout_training=None):
     if task == "A":
-        model, losses, info = train_a(parent, training, index, deadline)
-        if os.environ.get('DRIFTGUARD_A_GAIN_CALIBRATION') == '1' or GAS_CALIBRATION in parent.meta:
-            settings = parent.meta.get(GAS_CALIBRATION, {'noise': .04, 'share': .85, 'toluene_penalty': 1.})
-            model, calibration = fit_gas_calibration(model, training.x, training.y, **{k: settings[k] for k in ('noise','share','toluene_penalty')})
+        calibrated = os.environ.get('DRIFTGUARD_A_GAIN_CALIBRATION') == '1' or GAS_CALIBRATION in parent.meta
+        settings = parent.meta.get(GAS_CALIBRATION, {'noise': .04, 'share': .85, 'toluene_penalty': 1.})
+        head_training = readout_training if readout_training is not None else training
+        defer = readout_training is not None or (calibrated and settings['noise'] > 0 and bool(np.all(np.bincount(training.y, minlength=6) >= 3)))
+        model, losses, info = train_a(parent, training, index, deadline, defer_readout=defer)
+        if readout_training is not None and (not calibrated or settings['noise'] == 0):
+            model, info['gas_readout'] = fit_gas_head(model, head_training.x, head_training.y)
+        if calibrated:
+            model, calibration = fit_gas_calibration(model, head_training.x, head_training.y, **{k: settings[k] for k in ('noise','share','toluene_penalty')})
             info['stage_calibration'] = calibration
         return model, losses, info
     if task == "B":
@@ -86,7 +91,8 @@ def candidate_for(task, parent, training, index, deadline):
 def decision(task, origin, before, after, before_detail, after_detail):
     if task == "A":
         eligible, rule = gas_promotion(before, after, before_detail, after_detail)
-        if os.environ.get('DRIFTGUARD_A_GAIN_CALIBRATION') == '1':
+        if (os.environ.get('DRIFTGUARD_A_GAIN_CALIBRATION') == '1'
+                and os.environ.get('DRIFTGUARD_A_CLASS_RISK_VETO','1') == '1'):
             if before_detail.get('_trained_readout_present',True) and after_detail['Toluene']['precision'] < before_detail['Toluene']['precision']:
                 return False, ['toluene_precision_regressed']
             labels=[k for k,v in before_detail.items() if isinstance(v,dict) and v.get('support',0)>0]
@@ -243,6 +249,13 @@ def train(rnd):
     before, before_details = measurements(task, parent, validation)
     state = rnd.state_workspace(work / "state")
     origin, revision = reference_panel(state, validation, before_details)
+    readout_training = None
+    readout_memory_info = None
+    if task == 'A' and os.environ.get('DRIFTGUARD_A_READOUT_MEMORY') == '1':
+        from zhixun.a_readout_memory import remember_training
+        pooled, readout_memory_info = remember_training(state, parent, training, validation.ids)
+        if readout_memory_info['replayed_past_rows']:
+            readout_training = pooled
     envelope_file = state/'c-confirmed-risk-envelope.json'
     if task == 'C' and os.environ.get('DRIFTGUARD_C_CONFIRMED_SHADOW') == '1' and envelope_file.exists():
         envelope = json.loads(envelope_file.read_text(encoding='utf-8'))
@@ -265,7 +278,7 @@ def train(rnd):
                 method['complete_generalization_candidate']=complete
                 method['strategy']='confirmed_native_search_plus_generalization_readout'
         else:
-            model, losses, method = candidate_for(task, parent, training, iteration, deadline)
+            model, losses, method = candidate_for(task, parent, training, iteration, deadline, readout_training=readout_training)
     except TimeoutError:
         after, detail = before, before_details
         eligible, violations = False, ["train_timeout"]
@@ -322,6 +335,17 @@ def train(rnd):
             checkpoint_paths=["checkpoint.npz"], code_paths=["experiment.json"], predict_argv=PREDICT_ARGV,
         )
     vote = comparable_host_vote(task, receipt, before, after)
+    if readout_memory_info is not None:
+        method['readout_memory'] = readout_memory_info
+    if task == 'A':
+        # Single-class precision remains visible but is not an unconditional
+        # veto over the registered primary metric and accuracy constraint.
+        method['class_policy'] = ('legacy_hard_class_veto' if os.environ.get('DRIFTGUARD_A_CLASS_RISK_VETO','1') == '1'
+                                  else 'macro_F1_primary_accuracy_nondecreasing_no_detected_class_collapse')
+        method['class_diagnostics'] = {
+            label: {'parent': before_details[label], 'candidate': detail[label]}
+            for label in parent.meta['classes']
+        }
     main = "macro_f1" if task == "A" else "rmse"
     payload = {
         "dataset": task, "round": iteration, "parent": before, "candidate": after,
@@ -339,8 +363,12 @@ def train(rnd):
         "and reason. select is candidate or parent. Choose candidate only when eligible is true and "
         "host_vote is not reject. Otherwise choose parent. Use only supplied measurements; never claim hidden scores."
     )
-    messages = [{"role": "system", "content": system},
-                {"role": "user", "content": json.dumps(payload, ensure_ascii=False, allow_nan=False)}]
+    if os.environ.get('DRIFTGUARD_COMPACT_POLICY_CONTEXT') == '1':
+        from zhixun.policy_context import compact_messages
+        messages = compact_messages(payload)
+    else:
+        messages = [{"role": "system", "content": system},
+                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False, allow_nan=False)}]
     answer = rnd.model(messages, max_tokens=min(160, rnd.max_output_tokens), temperature=0, enable_thinking=False)
     selection, reason = parse_choice(answer.text)
     adopt = receipt is not None and eligible and vote != "reject" and selection == "candidate"

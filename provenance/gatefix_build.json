@@ -1,0 +1,22 @@
+{
+  "mode": "docker_image_save",
+  "tag": "driftguard-a-gatefix:20261127",
+  "image_tag": "driftguard-a-gatefix:20261127",
+  "native_linux_runtime_verified": true,
+  "status": "pending_platform_trial",
+  "source_commit": "4a3e436c4b6d54fd8192e1abcb3017698079a8b4",
+  "base_image": "driftguard-generalization-control:20261126",
+  "image_id": "sha256:0a3fc663fe9ebd4f4befed55ab73a45b42a302f61b71f8149612813f36f5d854",
+  "archive_sha256": "aec4f1b47a1730abad8d9f6a3156e91e9f35b3602ab6b0f17c66e63bbba446ce",
+  "archive_bytes": 136100352,
+  "sampler_checkpoint_path": "trio://run_scjbk24nn6z0/sampler_weights/tri-c-20261126T150227-e3ac9f-sampler",
+  "sampler_training_url": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/x5iowxdy",
+  "runtime_environment": {
+    "DRIFTGUARD_A_GAIN_CALIBRATION": "1",
+    "DRIFTGUARD_A_CLASS_RISK_VETO": "0",
+    "DRIFTGUARD_A_READOUT_MEMORY": "0",
+    "DRIFTGUARD_COMPACT_POLICY_CONTEXT": "0"
+  },
+  "regression_tests": 198,
+  "hidden_improvement_claimed": false
+}

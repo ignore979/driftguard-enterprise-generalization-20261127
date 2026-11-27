@@ -1,0 +1,31 @@
+{
+  "status": "experimental_pending_same_enterprise_trial",
+  "comparison": "enterprise v7 same Sampler/training recipe versus main-metric-priority A promotion; B/C retained",
+  "baseline_run_id": "5238c37ebc3601d5d776a4eef85e6b9d",
+  "baseline_submission_version": 7,
+  "platform_stage": "enterprise",
+  "trial_kind": "legacy",
+  "seed_policy": "deterministic existing per-round seeds",
+  "sampler_checkpoint_path": "trio://run_scjbk24nn6z0/sampler_weights/tri-c-20261126T150227-e3ac9f-sampler",
+  "sampler_training_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/x5iowxdy",
+  "runtime_environment": {
+    "DRIFTGUARD_A_GAIN_CALIBRATION": "1",
+    "DRIFTGUARD_A_CLASS_RISK_VETO": "0",
+    "DRIFTGUARD_A_READOUT_MEMORY": "0",
+    "DRIFTGUARD_COMPACT_POLICY_CONTEXT": "0"
+  },
+  "A_adoption_rule": "strict Macro-F1 gain, accuracy nondecrease, no previously detected class recall collapsing to zero; class precision/F1 changes recorded as diagnostics",
+  "adoption_conditions": [
+    "A enterprise hidden Macro-F1 > 0.813554 and accuracy >= 0.824601",
+    "B/C retain behavior; report stochastic training variation separately",
+    "no protocol errors, complete rounds, resource changes reported",
+    "compare worst-round current-panel and per-class risks; do not equate different-round panels"
+  ],
+  "new_sampler_not_in_this_trial": "trio://run_z91ft6qqutj6/sampler_weights/tri-c-20261127T140954-ceb4d8-sampler",
+  "data_scope": "original authorized training and validation; hidden aggregate report used for diagnosis only",
+  "new_labels": 0,
+  "formal_submission_changed": false,
+  "local_public_expectation": "fixed local panel may remain unchanged; it did not expose late-round class veto",
+  "resource_changes": "exact deferred A readout fit and train-hashed C proposal cache; no approximate model simplification",
+  "readout_memory": "disabled after held stress seeds failed worst-case criteria"
+}

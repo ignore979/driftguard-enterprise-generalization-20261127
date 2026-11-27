@@ -17,7 +17,7 @@ from uuid import uuid4
 
 # Keep optional CPU research dependencies available to both this host and child publishers.
 _REPLAY_ROOT=Path(__file__).resolve().parents[1]
-sys.path[:0]=[str(_REPLAY_ROOT/'src'),str(_REPLAY_ROOT/'.research-deps')]
+sys.path[:0]=[str(_REPLAY_ROOT/'src'),str(_REPLAY_ROOT/'scripts'),str(_REPLAY_ROOT/'.research-deps')]
 from run_c_sdk_rehearsal import ROOT, LocalHost, PROTOCOL, Round, AutoTokenizer, pytrio
 
 from zhixun.contest_next_runtime import load_model, measurements, train

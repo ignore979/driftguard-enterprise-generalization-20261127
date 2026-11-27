@@ -1,0 +1,18 @@
+{
+  "status": "unadopted_A_restoration_control_pending_platform_validation",
+  "runtime_environment": {
+    "DRIFTGUARD_A_GAIN_CALIBRATION": "0",
+    "DRIFTGUARD_COMPACT_POLICY_CONTEXT": "1",
+    "DRIFTGUARD_A_READOUT_MEMORY": "0"
+  },
+  "sampler_checkpoint_path": "trio://run_z91ft6qqutj6/sampler_weights/tri-c-20261127T140954-ceb4d8-sampler",
+  "sampler_training_record": "artifacts/tri-c-20261127T140954-ceb4d8/run.json",
+  "sampler_training_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/8p8bstr2",
+  "local_only": true,
+  "primary_platform_experiment": "configs/enterprise_gatefix_candidate_20261127.json",
+  "A_fixed_public": {
+    "macro_f1": 0.8726854068783565,
+    "accuracy": 0.9614147909967846
+  },
+  "note": "Restoration controls are separate from the calibrated gate-priority trial. No hidden improvement claimed."
+}

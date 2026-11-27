@@ -186,7 +186,9 @@ def main():
               "eval_rows": len(held), "planned_steps": nsteps, "epochs": args.epochs,
               "batch_size": BATCH_SIZE, "learning_rate": args.learning_rate,
               "seed": SEED, "scope": source["scope"], "initialization": "previous_saved_train_weights_fresh_optimizer",
-              "source_sha256": digest(Path(__file__)), "prompt_sha256": digest(ROOT / "src/zhixun/c_trio_protocol.py")}
+              "source_sha256": digest(Path(__file__)), "prompt_sha256": digest(ROOT / "src/zhixun/c_trio_protocol.py"),
+              "compact_policy_context": os.environ.get('DRIFTGUARD_COMPACT_POLICY_CONTEXT') == '1',
+              "compact_policy_source_sha256": digest(ROOT/'src/zhixun/policy_context.py')}
     config.update(previous_sampler=prior['sampler_checkpoint_path'], previous_train_state=prior['train_checkpoint_path'],
                   code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                   adoption_rule='accuracy and schema nondecreasing, no extra unsafe accepts; tie retains original unless fewer tokens',

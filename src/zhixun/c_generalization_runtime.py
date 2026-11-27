@@ -17,9 +17,14 @@ def complete_candidate(raw,training,index,deadline,*,state=None,panel_revision='
         checkpoint=folder/'checkpoint.npz';receipt_file=folder/'receipt.json'
         if folder.is_symlink() or checkpoint.is_symlink() or receipt_file.is_symlink():raise ValueError('Symlinked proposal cache')
         signature=hashlib.sha256(np.ascontiguousarray(training.x).tobytes());signature.update(np.ascontiguousarray(training.y).tobytes())
-        identity={'raw_sha':raw_sha,'training_sha':signature.hexdigest(),'panel_revision':panel_revision,
+        # Fitting consumes training rows and the native parent only. A changed
+        # public panel requires fresh evaluation, not refitting the same proposal.
+        # This cache never stores an adoption decision or public measurements.
+        identity={'raw_sha':raw_sha,'training_sha':signature.hexdigest(),
                   'kind':'final' if index==10 else 'early','source':digest(Path(__file__)),
-                  'head_source':digest(Path(__file__).with_name('generalization_readout.py'))}
+                  'fit_sources':{name:digest(Path(__file__).parent/name) for name in
+                                 ('generalization_readout.py','c_boost_runtime.py',
+                                  'c_risk_calibration.py','phase2_models.py','vendor/model.py')}}
         cache_key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
         if checkpoint.exists() and receipt_file.exists():
             saved=json.loads(receipt_file.read_text(encoding='utf-8'))
@@ -32,7 +37,8 @@ def complete_candidate(raw,training,index,deadline,*,state=None,panel_revision='
                 except (ValueError,KeyError,OSError) as exc:recovery=type(exc).__name__
                 else:
                     return restored,{**saved['report'],'cache_hit':True,'cache_key':cache_key,
-                                     'role':'unselected_proposal_revalidated_by_actual_round_gate'}
+                                     'role':'unselected_proposal_revalidated_by_actual_round_gate',
+                                     'requested_panel_revision':panel_revision,'requires_current_panel_gate':True}
     model=raw;report={'strategy':'train_only_generalization_readout','source':'separately_confirmed_native_CPU_search',
                       'validation_fit_rows':0,'complete_candidate_gate_required':True}
     if index==10:
@@ -43,7 +49,7 @@ def complete_candidate(raw,training,index,deadline,*,state=None,panel_revision='
     model.meta[KEY]['up_ceiling']=250.
     model.meta[KEY]['construction_stage']='final_with_control' if index==10 else 'early'
     report['positive_action_ceiling']=250.
-    report.update(cache_hit=False,cache_key=cache_key,cache_recovery=recovery)
+    report.update(cache_hit=False,cache_key=cache_key,cache_recovery=recovery,requested_panel_revision=panel_revision,requires_current_panel_gate=True)
     if checkpoint is not None:
         pending=folder/'checkpoint.pending';model.save(pending);pending.replace(checkpoint)
         write_json(receipt_file,{'cache_key':cache_key,'checkpoint_sha256':digest(checkpoint),'report':report,

@@ -8,7 +8,7 @@ import time
 
 import numpy as np
 
-from zhixun.a_gas_runtime import fit_gas_head
+from zhixun.a_gas_runtime import fit_gas_head, SCHEME
 from zhixun.data import Dataset
 from zhixun.model_extension import ClassWeightedModel
 from zhixun.vendor.model import Model
@@ -20,7 +20,7 @@ SCHEDULE = (
 CW_POWER = 1.5
 
 
-def train_candidate(parent: Model, training: Dataset, round_index: int, deadline: float) -> tuple[Model, list, dict]:
+def train_candidate(parent: Model, training: Dataset, round_index: int, deadline: float, *, defer_readout: bool = False) -> tuple[Model, list, dict]:
     """Copy the parent, continue its Adam state, and fit the readout on training only.
 
     The deadline is an absolute monotonic time. TimeoutError prevents the caller
@@ -43,7 +43,15 @@ def train_candidate(parent: Model, training: Dataset, round_index: int, deadline
         losses.extend(candidate.fit(training.x, training.y, 1, cw_power=CW_POWER))
     if time.monotonic() >= deadline:
         raise TimeoutError("A continuation exceeded the training deadline")
-    candidate, readout = fit_gas_head(candidate, training.x, training.y)
+    # The calibrated path immediately replaces this train-only readout with a
+    # gain-augmented fit. Defer that redundant fit only when the caller confirms
+    # a complete augmented fit will follow. Adam never consumes this readout.
+    if type(defer_readout) is not bool:
+        raise ValueError("defer_readout must be boolean")
+    if defer_readout:
+        readout = {"scheme": SCHEME, "fit": "deferred_to_gain_calibration"}
+    else:
+        candidate, readout = fit_gas_head(candidate, training.x, training.y)
     if time.monotonic() >= deadline:
         raise TimeoutError("A relative readout exceeded the training deadline")
     added_steps = candidate.meta["steps"] - parent.meta["steps"]

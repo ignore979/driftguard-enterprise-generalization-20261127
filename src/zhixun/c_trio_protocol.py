@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 
 C_SELECTION_SYSTEM = (
@@ -14,6 +15,9 @@ C_SELECTION_SYSTEM = (
 
 
 def select_messages(payload: dict) -> list[dict[str, str]]:
+    if os.environ.get('DRIFTGUARD_COMPACT_POLICY_CONTEXT') == '1':
+        from zhixun.policy_context import compact_messages
+        return compact_messages(payload)
     return [
         {"role": "system", "content": C_SELECTION_SYSTEM},
         {"role": "user", "content": json.dumps(payload, ensure_ascii=False, allow_nan=False)},
