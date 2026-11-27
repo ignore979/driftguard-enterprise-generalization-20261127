@@ -1,0 +1,4 @@
+lightgbm==4.6.0
+numpy==1.26.4
+scipy==1.15.3
+swanlab==0.10.5

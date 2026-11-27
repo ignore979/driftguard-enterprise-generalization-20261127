@@ -1,0 +1,127 @@
+{
+  "status": "locally_verified_release_20261127_not_platform_evaluated",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "sampler_checkpoint_path": "trio://run_scjbk24nn6z0/sampler_weights/tri-c-20261126T150227-e3ac9f-sampler",
+  "train_checkpoint_path": "trio://run_scjbk24nn6z0/weights/tri-c-20261126T150227-e3ac9f-train",
+  "fallback_sampler_checkpoint_path": "trio://run_089g3ad4ims6/sampler_weights/tri-c-20261125T142607-ed1089-sampler",
+  "sampler_training_record": "artifacts/tri-c-20261126T150227-e3ac9f/run.json",
+  "sampler_abc_comparison": "artifacts/tri-c-abc-compare-20261126T150813/run.json",
+  "sampler_training_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/x5iowxdy",
+  "sampler_comparison_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/uzaq9otv",
+  "runtime_environment": {
+    "DRIFTGUARD_A_GAIN_CALIBRATION": "1",
+    "DRIFTGUARD_B_FAILURE_SAFETY": "1",
+    "DRIFTGUARD_C_RISK_READOUT": "1",
+    "DRIFTGUARD_C_EARLY_BOUNDED": "0",
+    "DRIFTGUARD_C_HEAD_AWARE": "0",
+    "DRIFTGUARD_C_JOINT_REFRESH": "0",
+    "DRIFTGUARD_C_READOUT_END_ONLY": "0",
+    "DRIFTGUARD_C_CONFIRMED_SHADOW": "0",
+    "DRIFTGUARD_C_GENERALIZATION_READOUT": "1",
+    "DRIFTGUARD_C_CONTROL_RISK_ENVELOPE": "1"
+  },
+  "selected_checkpoints": {
+    "A": "artifacts/a-study-sdk-20261126T144653-87f1/A-docker-fixture/checkpoint.npz",
+    "B": "artifacts/b-study-sdk-20261126T144703-0a91/B-docker-fixture/checkpoint.npz",
+    "C": "artifacts/c-study-sdk-20261126T144713-2d80/C-docker-fixture/checkpoint.npz"
+  },
+  "public_panel_scope": "unchanged_authorized_fixed_public_validation_Linux_CPU",
+  "windows_real_sampler_scope": "separate_CPU_training_trajectory_on_same_public_panel_not_bitwise_Linux_training_reproduction",
+  "adoption": {
+    "A": "gain04_blend085_toluene_penalty1",
+    "B": "train_only_failure_safety_threshold075_strength075",
+    "C": "condition_normalized_residual_readout_share05_positive_ceiling250_with_confirmed_native_search_and_hashed_proposal_cache",
+    "sampler": "compact_trained_passed_heldout_and_ABC_then_real_closed_loop"
+  },
+  "limitations": [
+    "No new hidden trial or formal platform evaluation has been performed.",
+    "The final C NASA may rise from an early low-risk point while remaining below the independently measured original-strategy control; this tradeoff is explicitly reported.",
+    "A/B new candidates failed complete holdout or public gates; their confirmed phase2 models are retained.",
+    "New Sampler preserves decision accuracy; measured benefit is fewer reply tokens, not changed industrial adoption quality.",
+    "A has only five public Toluene positives; B worst unseen-bearing error remains unresolved."
+  ],
+  "selection_conditions": "A/B retain confirmed phase2; C must pass main RMSE/MAE, NASA vs same-panel original-strategy control and origin, near/long risks vs both control and deployed parent, worst/mean physical conditions vs parent, separate engine confirmation and final public gates vs phase2; explicit final NASA tradeoff vs earlier point; improve mean/worst trajectory proxies",
+  "recovery_evidence": {
+    "interrupted_study": "c-study-sdk-20261126T121715-9184",
+    "confirmed_rounds_before_interruption": 9,
+    "resumed_study": "c-study-sdk-20261126T122506-7c15",
+    "newly_executed_rounds": [
+      10
+    ],
+    "failure_type": "host missing lightgbm dependency; SDK state and selected prefix preserved"
+  },
+  "phase2_verified_runs": {
+    "A_real_sampler": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/bukdo9d7",
+    "B_real_sampler": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/40r2ax0q",
+    "C_real_sampler": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/jh29t7jf",
+    "A_four_way": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/guckdeod",
+    "B_four_way": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/b05dhgit",
+    "C_four_way": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/ihdroqsd"
+  },
+  "new_sampler_training_record": "artifacts/tri-c-20261126T150227-e3ac9f/run.json",
+  "challenger_sampler_checkpoint_path": "trio://run_isuzt06cqwdl/sampler_weights/tri-c-20261126T135727-a8fe3f-sampler",
+  "challenger_train_checkpoint_path": "trio://run_isuzt06cqwdl/weights/tri-c-20261126T135727-a8fe3f-train",
+  "challenger_training_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/6e07b47l",
+  "new_sampler_holdout": {
+    "optimizer_steps": 12,
+    "NLL_before": 2.1327173312505088,
+    "NLL_after": 0.016406798362731935,
+    "previous": {
+      "rows": 16,
+      "valid": 16,
+      "agreed": 16,
+      "accuracy": 1.0,
+      "schema_compliance": 1.0,
+      "input_tokens": 8249,
+      "output_tokens": 453,
+      "effective_industrial_adoptions": 2,
+      "mean_selected_replay_rmse": 58.74005581323317,
+      "mean_rmse_regret_vs_gate": 0.0,
+      "candidate_rows": 2,
+      "parent_rows": 14,
+      "balanced_agreement": 1.0,
+      "incorrect_candidate_acceptances": 0
+    },
+    "trained": {
+      "rows": 16,
+      "valid": 16,
+      "agreed": 16,
+      "accuracy": 1.0,
+      "schema_compliance": 1.0,
+      "input_tokens": 8249,
+      "output_tokens": 246,
+      "effective_industrial_adoptions": 2,
+      "mean_selected_replay_rmse": 58.74005581323317,
+      "mean_rmse_regret_vs_gate": 0.0,
+      "candidate_rows": 2,
+      "parent_rows": 14,
+      "balanced_agreement": 1.0,
+      "incorrect_candidate_acceptances": 0
+    },
+    "adoption": "trained"
+  },
+  "control_risk_tradeoff": {
+    "preregistered_before_new_replay": true,
+    "strict_ablation": "artifacts/c-study-sdk-20261126T143823-27f9/C-docker-fixture/result.json",
+    "final_NASA_reference": "same-panel original-strategy control and origin; may rise from an early low-risk Pareto point",
+    "protected_vs_deployed_parent": [
+      "RMSE",
+      "MAE",
+      "near_RMSE",
+      "near_overestimate_P95",
+      "long_RUL_RMSE",
+      "worst_condition_RMSE",
+      "mean_condition_RMSE"
+    ],
+    "acceptance": "four-way final gates against phase2 plus mean/worst trajectory improvement; disclose NASA transition"
+  },
+  "initial_nonadopted_sft_record": "artifacts/tri-c-20261126T135727-a8fe3f/run.json",
+  "recovery_record": "artifacts/c-study-sdk-20261126T145714-fcb2/C-fixture/result.json",
+  "injected_timeout_record": "artifacts/c-study-sdk-20261126T145316-ef2d/C-fixture/result.json",
+  "release_repository": "https://github.com/ignore979/driftguard-enterprise-generalization-20261127",
+  "verified_real_ABC_runs": {
+    "A": "artifacts/a-study-sdk-20261126T151120-65ca/A-sampler",
+    "B": "artifacts/b-study-sdk-20261126T151114-3178/B-sampler",
+    "C": "artifacts/c-study-sdk-20261126T151128-6cd0/C-sampler"
+  }
+}

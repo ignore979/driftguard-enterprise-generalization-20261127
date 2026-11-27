@@ -1,0 +1,61 @@
+{
+  "status": "locally_verified_Linux_and_fixed_sampler_not_platform_evaluated",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "sampler_checkpoint_path": "trio://run_089g3ad4ims6/sampler_weights/tri-c-20261125T142607-ed1089-sampler",
+  "train_checkpoint_path": "trio://run_089g3ad4ims6/weights/tri-c-20261125T142607-ed1089-train",
+  "fallback_sampler_checkpoint_path": "trio://run_7lbexi5es3lc/sampler_weights/tri-c-20261124T013721-204140-sampler",
+  "sampler_training_record": "artifacts/tri-c-20261125T142607-ed1089/run.json",
+  "sampler_abc_comparison": "artifacts/tri-c-abc-compare-20261125T142938/run.json",
+  "sampler_training_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/0eu2m12h",
+  "sampler_comparison_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/7g7a387f",
+  "runtime_environment": {
+    "DRIFTGUARD_A_GAIN_CALIBRATION": "1",
+    "DRIFTGUARD_B_FAILURE_SAFETY": "1",
+    "DRIFTGUARD_C_RISK_READOUT": "1",
+    "DRIFTGUARD_C_EARLY_BOUNDED": "0",
+    "DRIFTGUARD_C_HEAD_AWARE": "0",
+    "DRIFTGUARD_C_JOINT_REFRESH": "0",
+    "DRIFTGUARD_C_READOUT_END_ONLY": "0",
+    "DRIFTGUARD_C_CONFIRMED_SHADOW": "0"
+  },
+  "selected_checkpoints": {
+    "A": "artifacts/a-study-sdk-20261126T121657-f5b7/A-docker-fixture/checkpoint.npz",
+    "B": "artifacts/b-study-sdk-20261126T122457-3d6a/B-docker-fixture/checkpoint.npz",
+    "C": "artifacts/c-study-sdk-20261126T122506-7c15/C-docker-fixture/checkpoint.npz"
+  },
+  "public_panel_scope": "unchanged_authorized_fixed_public_validation_Linux_CPU",
+  "windows_real_sampler_scope": "separate_CPU_training_trajectory_on_same_public_panel_not_bitwise_Linux_training_reproduction",
+  "adoption": {
+    "A": "gain04_blend085_toluene_penalty1",
+    "B": "train_only_failure_safety_threshold075_strength075",
+    "C": "retain_phase1_final_round_risk_readout",
+    "sampler": "fixed_phase1_trained_sampler"
+  },
+  "limitations": [
+    "Sampler heldout NLL rose from 0.004174 to 0.027491 although decision accuracy and schema remained perfect.",
+    "C overall positive-error P95 rose slightly; the registered risk gate protects near-failure P95 and NASA.",
+    "No new hidden trial or formal platform evaluation has been performed.",
+    "This round does not contain new PyTRiO SFT; the already trained persistent sampler is fixed to isolate industrial model changes.",
+    "No official score formula or new hidden/formal results are available; local phase metrics are explicitly proxies.",
+    "A aggressive Tol penalty2 public F1 .945087 was rejected by preregistered training holdout gates.",
+    "C early deployment and shadow-search proposals failed final risk and condition gates and are disabled."
+  ],
+  "selection_conditions": "A train-only clean CV noninferiority and gain-stress CV, public F1 and accuracy, Tol precision and class floor; B 9-bearing holdout and public main, near-failure and worst-bearing metrics; C proposals rejected, retain prior policy",
+  "recovery_evidence": {
+    "interrupted_study": "c-study-sdk-20261126T121715-9184",
+    "confirmed_rounds_before_interruption": 9,
+    "resumed_study": "c-study-sdk-20261126T122506-7c15",
+    "newly_executed_rounds": [
+      10
+    ],
+    "failure_type": "host missing lightgbm dependency; SDK state and selected prefix preserved"
+  },
+  "phase2_verified_runs": {
+    "A_real_sampler": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/bukdo9d7",
+    "B_real_sampler": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/40r2ax0q",
+    "C_real_sampler": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/jh29t7jf",
+    "A_four_way": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/guckdeod",
+    "B_four_way": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/b05dhgit",
+    "C_four_way": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/ihdroqsd"
+  }
+}

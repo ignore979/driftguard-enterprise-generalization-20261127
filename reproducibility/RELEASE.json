@@ -1,0 +1,16 @@
+{
+  "release_date": "2026-11-27",
+  "runtime_image_tag": "driftguard-generalization-control:20261126",
+  "archive_name": "DriftGuard_企业赛_20261127_linux-amd64.tar",
+  "archive_sha256": "576ca80b76892bcc80b89ff0f44dd52a07446a18de502a9dc393c512efb139f6",
+  "image_id": "sha256:b48fdc6f53b87b5899afd5e4438b261dbb98db979459bc0e810cf1d9f97a50f3",
+  "source_worktree_commit": "75ef2ab9ccfa4caa60d9724d269c0d315e3907de",
+  "image_build_source_commit": "1499cbb43c9d57ec6bc58008b9f2d753966a6bbb",
+  "regression_tests": 175,
+  "sdk_tests": 15,
+  "public_prediction_parity_rows": 25972,
+  "verified_experiment_runs": 63,
+  "sampler_training_url": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/x5iowxdy",
+  "sampler_comparison_url": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/uzaq9otv",
+  "new_hidden_or_formal_results": false
+}

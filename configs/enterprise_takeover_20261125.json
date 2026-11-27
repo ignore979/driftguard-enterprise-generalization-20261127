@@ -1,0 +1,25 @@
+{
+  "status": "locally_validated_not_platform_evaluated",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "sampler_checkpoint_path": "trio://run_089g3ad4ims6/sampler_weights/tri-c-20261125T142607-ed1089-sampler",
+  "train_checkpoint_path": "trio://run_089g3ad4ims6/weights/tri-c-20261125T142607-ed1089-train",
+  "fallback_sampler_checkpoint_path": "trio://run_7lbexi5es3lc/sampler_weights/tri-c-20261124T013721-204140-sampler",
+  "sampler_training_record": "artifacts/tri-c-20261125T142607-ed1089/run.json",
+  "sampler_abc_comparison": "artifacts/tri-c-abc-compare-20261125T142938/run.json",
+  "sampler_training_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/0eu2m12h",
+  "sampler_comparison_swanlab": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/7g7a387f",
+  "runtime_environment": {"DRIFTGUARD_C_RISK_READOUT": "1"},
+  "selected_checkpoints": {
+    "A": "artifacts/a-study-sdk-20261125T142017-5829/A-docker-fixture/checkpoint.npz",
+    "B": "artifacts/b-study-sdk-20261125T142018-238c/B-docker-fixture/checkpoint.npz",
+    "C": "artifacts/c-study-sdk-20261125T142027-ecb2/C-docker-fixture/checkpoint.npz"
+  },
+  "public_panel_scope": "unchanged_authorized_fixed_public_validation_Linux_CPU",
+  "windows_real_sampler_scope": "separate_CPU_training_trajectory_on_same_public_panel_not_bitwise_Linux_training_reproduction",
+  "adoption": {"A": "retain_current", "B": "retain_current", "C": "adopt_train_only_risk_readout", "sampler": "trained"},
+  "limitations": [
+    "Sampler heldout NLL rose from 0.004174 to 0.027491 although decision accuracy and schema remained perfect.",
+    "C overall positive-error P95 rose slightly; the registered risk gate protects near-failure P95 and NASA.",
+    "No new hidden trial or formal platform evaluation has been performed."
+  ]
+}
