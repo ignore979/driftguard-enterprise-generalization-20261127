@@ -1,0 +1,46 @@
+{
+  "mode": "docker_image_save",
+  "tag": "driftguard-predict-efficiency:20261128",
+  "image_tag": "driftguard-predict-efficiency:20261128",
+  "image_id": "sha256:84e65dda454462b4b05040e3b7e5f0248578c25354b65299cf6b339d483838ee",
+  "native_linux_runtime_verified": true,
+  "archive_validation": {
+    "archive": "C:\\Users\\35062\\Desktop\\driftguard企业赛\\新实验镜像_A增益候选与资源升级_20261128\\保持工业预测_资源对照\\DriftGuard_linux-amd64.tar",
+    "sha256": "28946ea0ea5fd81883f290469ee754dd82587faa30986965343c63d1f151864f",
+    "bytes": 136114688,
+    "images": 1,
+    "os": "linux",
+    "architecture": "amd64",
+    "layers": 17,
+    "entrypoint": [
+      "python3",
+      "/app/harness.py"
+    ],
+    "command": [
+      "describe"
+    ],
+    "blob_digests_checked": 18,
+    "archive_format_valid": true,
+    "official_harness_contract_or_runtime_compatibility_verified": false
+  },
+  "source_commit": "e7bb34d59fe1688a415cd75f9d6a2adac52beb06",
+  "status": "runtime_efficiency_candidate_pending_benchmark",
+  "A_grouped_gain": 0,
+  "sampler_checkpoint_path": "trio://run_z91ft6qqutj6/sampler_weights/tri-c-20261127T140954-ceb4d8-sampler",
+  "sampler_training_url": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/8p8bstr2",
+  "compact_policy_context": true,
+  "hidden_score_improvement_claimed": false,
+  "risk_note": "All predictive algorithms preserved; only imports are deferred",
+  "regression_tests": 207,
+  "sdk_descriptor": {
+    "protocol": "contest.harness.workspace.v2",
+    "model_access": "host_gateway_rpc",
+    "sdk": "contest_harness",
+    "sdk_version": "1.0.2",
+    "tasks": [
+      "classification",
+      "regression"
+    ]
+  },
+  "base_image_id": "sha256:0a3fc663fe9ebd4f4befed55ab73a45b42a302f61b71f8149612813f36f5d854"
+}

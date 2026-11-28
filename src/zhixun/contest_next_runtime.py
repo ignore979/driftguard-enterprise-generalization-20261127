@@ -72,7 +72,14 @@ def candidate_for(task, parent, training, index, deadline, *, readout_training=N
         if readout_training is not None and (not calibrated or settings['noise'] == 0):
             model, info['gas_readout'] = fit_gas_head(model, head_training.x, head_training.y)
         if calibrated:
-            model, calibration = fit_gas_calibration(model, head_training.x, head_training.y, **{k: settings[k] for k in ('noise','share','toluene_penalty')})
+            experimental_group = os.environ.get('DRIFTGUARD_A_GROUPED_GAIN') == '1' or 'dg_gas_gain_scheme_v1' in parent.meta
+            if experimental_group and np.all(np.bincount(head_training.y,minlength=6)>=3):
+                from zhixun.gas_gain_scheme import fit_gain_scheme,KEY as GAIN_SCHEME
+                recipe=parent.meta.get(GAIN_SCHEME,{'noise':.02,'group_size':16,'symmetric':True,'share':.85})
+                model,calibration=fit_gain_scheme(model,head_training.x,head_training.y,**{k:recipe[k] for k in ('noise','group_size','symmetric','share')})
+                calibration['experiment_status']='public_gain_but_stress_gate_failed_not_production_adopted'
+            else:
+                model, calibration = fit_gas_calibration(model, head_training.x, head_training.y, **{k: settings[k] for k in ('noise','share','toluene_penalty')})
             info['stage_calibration'] = calibration
         return model, losses, info
     if task == "B":

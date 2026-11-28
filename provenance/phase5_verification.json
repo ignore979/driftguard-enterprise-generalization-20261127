@@ -1,0 +1,23 @@
+{
+  "control_real_compact_A": "C:\\Users\\35062\\Desktop\\driftguard企业赛\\开发工程\\artifacts\\a-study-sdk-20261128T120018-35d2\\A-sampler",
+  "grouped_linux_fixture": "C:\\Users\\35062\\Desktop\\driftguard企业赛\\开发工程\\artifacts\\a-study-sdk-20261128T120147-5eca\\A-docker-fixture",
+  "grouped_linux_metrics": {
+    "accuracy": 0.9718649517684887,
+    "macro_f1": 0.9187501193844806,
+    "balanced_accuracy": 0.9701650986802711,
+    "g_mean": 0.9687936477308589,
+    "cohen_kappa": 0.9606623612702244
+  },
+  "grouped_selected_rounds": [
+    1
+  ],
+  "timeout_simulation": {
+    "round": 2,
+    "scope": "fixture returns a timeout-retain-parent response, not a real transport exception",
+    "confirmed_parent_hash_unchanged": true,
+    "rounds_completed": 10
+  },
+  "control_and_grouped_all_public_prediction_parity_passed": true,
+  "rows_each": 25972,
+  "industrial_grouped_candidate_production_adopted": false
+}

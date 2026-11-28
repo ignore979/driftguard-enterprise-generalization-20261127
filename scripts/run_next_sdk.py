@@ -239,7 +239,7 @@ def run(args):
     registration.update(seed=42, code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                         runtime_sources={name: digest(ROOT/'src/zhixun'/name) for name in
                                          ('contest_next_runtime.py', 'a_gas_runtime.py', 'b_round_model.py', 'c_risk_calibration.py',
-                                          'phase2_models.py','stage_calibration.py','c_model.py','c_round_model.py','c_shadow.py','generalization_readout.py','c_generalization_runtime.py')},
+                                          'phase2_models.py','stage_calibration.py','c_model.py','c_round_model.py','c_shadow.py','generalization_readout.py','c_generalization_runtime.py','gas_gain_scheme.py','prediction_runtime.py')},
                         adoption_conditions='same-panel task gate, comparable host not reject, fixed Sampler agrees',
                         sampler_checkpoint_path=config['sampler_checkpoint_path'] if client is not None else 'deterministic_fixture_no_model_tokens',
                         new_annotation_rows=0)
@@ -250,6 +250,9 @@ def run(args):
                                     'C_readout_end_only': os.environ.get('DRIFTGUARD_C_READOUT_END_ONLY', '0'),
                                     'C_confirmed_shadow': os.environ.get('DRIFTGUARD_C_CONFIRMED_SHADOW', '0'),
                                     'A_gain_calibration': os.environ.get('DRIFTGUARD_A_GAIN_CALIBRATION', '0'),
+                                    'A_grouped_gain_experimental': os.environ.get('DRIFTGUARD_A_GROUPED_GAIN','0'),
+                                    'A_class_risk_veto': os.environ.get('DRIFTGUARD_A_CLASS_RISK_VETO','1'),
+                                    'compact_policy_context':os.environ.get('DRIFTGUARD_COMPACT_POLICY_CONTEXT','0'),
                                     'B_failure_safety': os.environ.get('DRIFTGUARD_B_FAILURE_SAFETY', '0')}
     if os.environ.get('DRIFTGUARD_C_GENERALIZATION_READOUT') == '1':
         registration['generalization_contract']={'parent_search':'separately confirmed native trajectory in SDK-hashed state',

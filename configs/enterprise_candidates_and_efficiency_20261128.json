@@ -1,0 +1,66 @@
+{
+  "status": "local_validation_complete_not_platform_evaluated",
+  "source_private_commit": "e7bb34d59fe1688a415cd75f9d6a2adac52beb06",
+  "baseline_platform_run": "b9583c22b1e1014a52ab87d7d6cdf1ca",
+  "baseline_submission_version": 8,
+  "platform_stage": "enterprise",
+  "trial_kind": "legacy",
+  "sampler_checkpoint_path": "trio://run_z91ft6qqutj6/sampler_weights/tri-c-20261127T140954-ceb4d8-sampler",
+  "sampler_training_record": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/8p8bstr2",
+  "compact_context_required": true,
+  "control": {
+    "A_grouped_gain": false,
+    "industrial_algorithms": "same as v8",
+    "archive_sha256": "28946ea0ea5fd81883f290469ee754dd82587faa30986965343c63d1f151864f"
+  },
+  "experimental_candidate": {
+    "A_grouped_gain": true,
+    "noise": 0.02,
+    "group_size": 16,
+    "symmetric": true,
+    "share": 0.85,
+    "archive_sha256": "82aa0301931734fc18966cf07a8b136edd2c665856565d8db0180616c6024edb",
+    "public_accuracy": 0.9718649517684887,
+    "public_macro_f1": 0.9187501193844806,
+    "stress_gate_passed": false,
+    "production_adopted": false,
+    "failed_stress_accuracy": {
+      "baseline": 0.9910112359550561,
+      "candidate": 0.9797752808988764
+    },
+    "failed_stress_macro_f1": {
+      "baseline": 0.9885039231093806,
+      "candidate": 0.9732861212043912
+    }
+  },
+  "paired_policy_tokens": {
+    "old_full": 4732,
+    "trained_compact": 3072,
+    "actions_schema_semantics": {
+      "old": "10/10",
+      "new": "10/10"
+    },
+    "industrial_decisions_changed": false
+  },
+  "cold_start_saved_percent_fair_filesystem": {
+    "A": {
+      "cpu_seconds": 5.993257455458534,
+      "wall_seconds": 4.247362030978518
+    },
+    "B": {
+      "cpu_seconds": 3.8448204184607038,
+      "wall_seconds": 3.650528533060149
+    },
+    "C": {
+      "cpu_seconds": 2.8705559673615655,
+      "wall_seconds": 2.3853795115971743
+    }
+  },
+  "cold_scope": "12 alternating cold single-request processes per version/task; same tmpfs, Linux container and libraries; no platform total CPU claim",
+  "regression_tests": 207,
+  "public_parity_rows_each_image": 25972,
+  "hidden_fit_rows": 0,
+  "public_fit_rows": 0,
+  "new_annotations": 0,
+  "next_evaluation": "separate trial only for A experimental candidate; compare to v8 and retain B/C error/tail constraints; no formal version changed"
+}
