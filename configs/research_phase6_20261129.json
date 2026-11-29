@@ -1,0 +1,110 @@
+{
+  "status": "research_round_completed_no_production_replacement",
+  "official_and_confirmed_and_candidates": {
+    "A": {
+      "official_start": {
+        "accuracy": 0.8786173633440515,
+        "macro_f1": 0.7140297220788709,
+        "balanced_accuracy": 0.8100145756533879,
+        "g_mean": 0.0,
+        "cohen_kappa": 0.8300177362724871
+      },
+      "confirmed": {
+        "accuracy": 0.9662379421221865,
+        "macro_f1": 0.892678537814306,
+        "balanced_accuracy": 0.9675563141093569,
+        "g_mean": 0.9660292787373918,
+        "cohen_kappa": 0.9529167500229793
+      },
+      "tangent_trial": {
+        "accuracy": 0.9726688102893891,
+        "macro_f1": 0.920246935659628,
+        "balanced_accuracy": 0.9706641006762791,
+        "g_mean": 0.9692883091473564,
+        "cohen_kappa": 0.9617704400611369
+      }
+    },
+    "B": {
+      "official_start": {
+        "rows": 1679,
+        "rmse": 681.1598326043112,
+        "mae": 563.1058414514887,
+        "bias": -365.38394916105057,
+        "overestimate_p95": 677.8516060717585,
+        "overestimate_fraction": 0.3240023823704586
+      },
+      "confirmed": {
+        "rows": 1679,
+        "rmse": 537.32777888452,
+        "mae": 428.6318198882937,
+        "bias": -273.5806539718973,
+        "overestimate_p95": 596.1385313547878,
+        "overestimate_fraction": 0.2995830851697439
+      },
+      "interval_rejected": {
+        "rows": 1679,
+        "rmse": 536.4451377499058,
+        "mae": 425.75545961795115,
+        "bias": -282.23266152747135,
+        "overestimate_p95": 554.6089909496263,
+        "overestimate_fraction": 0.2930315664085765
+      }
+    },
+    "C": {
+      "official_start": {
+        "rows": 23049,
+        "rmse": 52.86857256611151,
+        "mae": 38.899829826663556,
+        "signed_bias": 1.0782659681633802,
+        "overestimate_fraction": 0.5718686277061912,
+        "overestimate_p95": 81.64252522988417,
+        "nasa_reference_sum": 5823439325.3424635,
+        "nasa_reference_mean": 252654.74967861787
+      },
+      "confirmed": {
+        "rows": 23049,
+        "rmse": 47.774414888010206,
+        "mae": 33.54983230536218,
+        "signed_bias": -1.166114362649377,
+        "overestimate_fraction": 0.5626708317063647,
+        "overestimate_p95": 74.99367572757899,
+        "nasa_reference_sum": 2310159540.559453,
+        "nasa_reference_mean": 100228.1895335786
+      },
+      "deployed_loss_trial": {
+        "rows": 23049,
+        "rmse": 46.66256794685877,
+        "mae": 32.72411715745352,
+        "signed_bias": -0.9976940976228875,
+        "overestimate_fraction": 0.5596338235932145,
+        "overestimate_p95": 75.51572568114237,
+        "nasa_reference_sum": 1905145491.0336888,
+        "nasa_reference_mean": 82656.31875715601
+      },
+      "condition_mix_trial": {
+        "rows": 23049,
+        "rmse": 47.30443590663741,
+        "mae": 33.22342584471115,
+        "signed_bias": -0.8117685569720403,
+        "overestimate_fraction": 0.566922643064775,
+        "overestimate_p95": 75.2973630693613,
+        "nasa_reference_sum": 2155422074.7469015,
+        "nasa_reference_mean": 93514.77611813534
+      }
+    }
+  },
+  "industrial_adoption": "confirmed_parent_for_A_B_C",
+  "sampler_training_record": "https://swanlab.cn/@25165030/zhixun-school_from_813_1794808892434/runs/tqihfkn3",
+  "experimental_sampler": "trio://run_fy6jjz7kk6tx/sampler_weights/tri-c-20261128T143647-817ac3-sampler",
+  "selected_sampler": "trio://run_z91ft6qqutj6/sampler_weights/tri-c-20261127T140954-ceb4d8-sampler",
+  "optimizer_steps": 16,
+  "heldout_decision_accuracy_old_new": [
+    1.0,
+    1.0
+  ],
+  "ABC_changed_effective_decisions": 0,
+  "regression_tests": 215,
+  "SwanLab_runs_verified": 52,
+  "new_platform_evaluation": false,
+  "new_formal_image": false
+}
